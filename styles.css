@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #06090f; color: #d6f3ff; }
+
+.app-shell { height: 100vh; display: grid; grid-template-columns: 1fr 320px; background: radial-gradient(circle at 20% 20%, #0d1224, #06090f 50%); }
+.map { height: 100vh; width: 100%; }
+
+.login-gate {
+  min-height: 100vh; display: grid; place-content: center; gap: 1rem; text-align: center;
+  background: radial-gradient(circle, #0b1838, #05070d); color: #d8ecff;
+}
+.login-gate h1 { color: #68f7ff; text-shadow: 0 0 20px rgba(75, 249, 255, 0.5); }
+button, input { background: #101a33; color: #d2ebff; border: 1px solid #2e4b76; border-radius: 8px; padding: 0.45rem 0.65rem; }
+button:hover { border-color: #6effff; box-shadow: 0 0 18px rgba(110, 255, 255, 0.25); cursor: pointer; }
+
+.hud { position: fixed; bottom: 18px; left: 18px; z-index: 999; display: flex; gap: 0.7rem; }
+.hud-card { background: rgba(6, 12, 27, 0.86); border: 1px solid #245588; padding: 0.7rem; border-radius: 12px; backdrop-filter: blur(4px); min-width: 210px; display: grid; gap: 0.3rem; }
+.weapon-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.attack-btn { background: linear-gradient(90deg, #c91661, #ff4f7b); border: 0; }
+.active { border-color: #70f8ff; box-shadow: 0 0 15px rgba(112, 248, 255, 0.5); }
+
+.side-panels { padding: 1rem; overflow: auto; display: grid; gap: 0.8rem; background: rgba(5, 8, 16, 0.95); border-left: 1px solid #1e3656; }
+.panel { background: #0c1428; border: 1px solid #214a79; border-radius: 12px; padding: 0.7rem; display: grid; gap: 0.5rem; }
+.panel h3 { margin: 0; color: #81f8ff; font-size: 0.95rem; }
+.row { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; font-size: 0.82rem; }
+
+.player-dot span {
+  width: 14px; height: 14px; border-radius: 999px; display: block;
+  box-shadow: 0 0 18px currentColor, 0 0 28px currentColor;
+  border: 1px solid #fff;
+}
+
+@media (max-width: 1024px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .side-panels { position: fixed; top: 0; right: 0; width: min(85vw, 320px); height: 100%; z-index: 999; }
+}
